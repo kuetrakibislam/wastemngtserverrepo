@@ -40,7 +40,7 @@ import { RecyclingCenter } from "../src/module/recyclingCenter/model.js";
 import { User } from "../src/module/user/model.js";
 
 const APP_URL = (process.env.FRONTEND_URL || "http://localhost:3000").replace(/\/+$/, "");
-const API_URL = `http://localhost:${process.env.PORT || 5000}`;
+const API_URL = `http://localhost:${process.env.PORT || 5000} ||process.env.API_URL || "http://localhost:5000"}`;
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD || "GreenLoop@2026";
 const RUN = `${Date.now().toString(36)}${randomBytes(2).toString("hex")}`;
 const TEST_PASSWORD = "GreenLoop@Test2026";
