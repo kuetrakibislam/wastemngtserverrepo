@@ -98,7 +98,7 @@ export async function markNotificationRead(userId, notificationId) {
   const notification = await Notification.findOneAndUpdate(
     { _id: notificationId, userId },
     { $set: { isRead: true } },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!notification) {

@@ -453,7 +453,7 @@ export async function approveRequest(admin, id, payload) {
         approvedAt: now,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -505,7 +505,7 @@ export async function assignOperator(admin, id, payload) {
   const updated = await CollectionRequest.findOneAndUpdate(
     { _id: request._id, requestStatus: { $in: ASSIGNABLE_STATUSES } },
     { $set: { operatorId: operator._id } },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -570,7 +570,7 @@ export async function rejectRequest(admin, id, payload) {
         rejectedAt: now,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -642,7 +642,7 @@ export async function cancelRequest(customer, id) {
         cancelledBy: "CUSTOMER",
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -721,7 +721,7 @@ export async function scheduleRequest(operator, id, payload) {
         scheduledAt: request.scheduledAt ?? now,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -813,7 +813,7 @@ export async function collectRequest(operator, id, payload) {
         collectedAt: now,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -858,7 +858,7 @@ export async function confirmFinalFee(operator, id) {
         feeConfirmedAt: new Date(),
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {
@@ -906,7 +906,7 @@ export async function completeRequest(operator, id) {
   const updated = await CollectionRequest.findOneAndUpdate(
     { _id: request._id, operatorId: operator.id, requestStatus: REQUEST_STATUS.PAID },
     { $set: { requestStatus: REQUEST_STATUS.COMPLETED, completedAt: new Date() } },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updated) {

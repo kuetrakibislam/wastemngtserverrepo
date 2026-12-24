@@ -25,7 +25,7 @@ export async function updateProfile(userId, payload) {
   const user = await User.findByIdAndUpdate(
     userId,
     { $set: update },
-    { new: true, runValidators: true }
+    { returnDocument: "after", runValidators: true }
   ).lean();
 
   if (!user) throw ApiError.notFound("User not found", "NOT_FOUND");

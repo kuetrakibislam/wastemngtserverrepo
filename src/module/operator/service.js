@@ -68,7 +68,7 @@ export async function createOperator(payload) {
     const updated = await User.findByIdAndUpdate(
       userId,
       { $set: { role: ROLES.OPERATOR, isActive: true, phone: payload.phone, name: payload.name } },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     ).lean();
 
     if (!updated) throw new Error("Operator user document was not found after sign-up");

@@ -151,19 +151,25 @@ const CENTERS = [
 
 async function ensureReferenceData() {
   for (const category of CATEGORIES) {
+    // Built-in demo images are stored as root-relative paths so the same
+    // document renders correctly on localhost and on any deployed origin.
+    const demoImagePath = category.image;
     const existing = await Category.findOne({ name: category.name });
     if (existing) {
-      // Keep the local demo image if the stored image is missing.
-      if (!existing.image) {
-        existing.image = `${env.frontendUrl}${category.image}`;
-        await existing.save();
+      // Repair old seeds that stored an absolute localhost / preview URL.
+      const storedPath = existing.image?.match(/^https?:\/\/[^/]+(\/.*)$/)?.[1];
+      if (!existing.image || storedPath === demoImagePath) {
+        if (existing.image !== demoImagePath) {
+          existing.image = demoImagePath;
+          await existing.save();
+        }
       }
       continue;
     }
     await Category.create({
       ...category,
       slug: slugify(category.name),
-      image: `${env.frontendUrl}${category.image}`,
+      image: demoImagePath,
       isActive: true,
     });
   }

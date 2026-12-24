@@ -86,7 +86,7 @@ async function markRequestPaymentStatus(requestId, paymentStatus, extraFilter = 
       ...extraFilter,
     },
     { $set: { paymentStatus } },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 }
 
@@ -322,7 +322,7 @@ export async function verifyAndFinalizePayment(payment, session) {
           gatewayValidationData: validationData,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
   } catch (error) {
     if (error?.code === 11000) {
@@ -357,7 +357,7 @@ export async function verifyAndFinalizePayment(payment, session) {
         paidAt: now,
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   if (!updatedRequest) {
@@ -469,7 +469,7 @@ async function markPaymentFailed(payment, reason, extraValidation = {}) {
         },
       },
     },
-    { new: true }
+    { returnDocument: "after" }
   ).lean();
 
   await markRequestPaymentStatus(payment.requestId, PAYMENT_STATUS.FAILED);

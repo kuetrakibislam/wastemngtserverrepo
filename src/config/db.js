@@ -22,9 +22,9 @@ export async function connectDB() {
   if (cached.promise) return cached.promise;
 
   mongoose.set("strictQuery", true);
-  if (!env.isProduction) {
-    mongoose.set("autoIndex", true);
-  }
+  // Build indexes automatically in development; production relies on the
+  // indexes already created (seeded/migrated) to avoid per-cold-start builds.
+  mongoose.set("autoIndex", !env.isProduction);
 
   cached.promise = mongoose
     .connect(env.mongodbUri, {

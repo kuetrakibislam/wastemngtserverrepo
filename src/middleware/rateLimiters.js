@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 
 function jsonLimiterHandler(message, code) {
   return (req, res) => {

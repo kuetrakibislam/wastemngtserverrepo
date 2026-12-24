@@ -12,12 +12,25 @@ const descriptionSchema = z
   .min(10, "Description must be at least 10 characters")
   .max(1000, "Description is too long");
 
+// Accepts absolute http(s) URLs (uploaded images, external links) as well as
+// root-relative paths like "/images/categories/plastic.svg" for built-in assets
+// that live in the Next.js public folder and work on every deployment origin.
+function isImageLocation(value) {
+  if (value.startsWith("/")) return !value.startsWith("//");
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 const imageSchema = z
   .string()
   .trim()
   .min(1, "Category image is required")
-  .url("Category image must be a valid URL")
-  .max(2000, "Image URL is too long");
+  .max(2000, "Image URL is too long")
+  .refine(isImageLocation, "Category image must be a valid URL or /path");
 
 const priceSchema = z.coerce
   .number({ message: "Price per kg must be a number" })

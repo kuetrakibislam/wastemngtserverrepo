@@ -45,7 +45,7 @@ export async function updateRecyclingCenter(id, payload) {
   const center = await RecyclingCenter.findByIdAndUpdate(
     id,
     { $set: payload },
-    { new: true, runValidators: true }
+    { returnDocument: "after", runValidators: true }
   ).lean();
   if (!center) throw ApiError.notFound("Recycling center not found", "NOT_FOUND");
   return serializeCenter(center);

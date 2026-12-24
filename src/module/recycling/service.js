@@ -228,7 +228,7 @@ export async function processRecycling(operator, id) {
   const updated = await Recycling.findOneAndUpdate(
     { _id: record._id, operatorId: operator.id, processingStatus: PROCESSING_STATUS.PENDING },
     { $set: { processingStatus: PROCESSING_STATUS.PROCESSED, processedAt: now } },
-    { new: true }
+    { returnDocument: "after" }
   )
     .populate(RECYCLING_POPULATE)
     .lean();
