@@ -1,6 +1,6 @@
-# GreenLoop — Server API (Express 5 + Mongoose)
+# EcoCollect — Server API (Express 5 + Mongoose)
 
-Backend for **GreenLoop**, a Smart Waste Collection & Recycling Platform built for Assignment 10 (CAT-0014). Every business API lives here under `/api/*`; identity (Better Auth) lives in the sibling Next.js client.
+Backend for **EcoCollect**, a Smart Waste Collection & Recycling Platform built for Assignment 10 (CAT-0014). Every business API lives here under `/api/*`; identity (Better Auth) lives in the sibling Next.js client.
 
 - **Runtime:** Node.js (ES modules), Express 5, Mongoose 9, Zod validation.
 - **Auth:** Better Auth JWTs verified with `jose` against the remote JWKS; role and active status are reloaded from MongoDB on every request.

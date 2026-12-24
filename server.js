@@ -13,7 +13,7 @@ async function start() {
   await connectDB();
 
   const server = app.listen(env.port, () => {
-    console.log(`[server] GreenLoop API listening on http://localhost:${env.port}`);
+    console.log(`[server] EcoCollect API listening on http://localhost:${env.port}`);
     console.log(`[server] environment: ${env.nodeEnv}`);
     console.log(`[server] verifying Better Auth JWTs from ${env.authJwksUrl}`);
   });

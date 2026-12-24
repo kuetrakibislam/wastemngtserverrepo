@@ -916,7 +916,7 @@ export async function completeRequest(operator, id) {
   await createNotification({
     userId: request.customerId,
     title: "Request completed",
-    message: `Your collection request ${request.requestNumber} is complete. All collected waste has been sorted and processed. Thank you for recycling with GreenLoop!`,
+    message: `Your collection request ${request.requestNumber} is complete. All collected waste has been sorted and processed. Thank you for recycling with EcoCollect!`,
     type: NOTIFICATION_TYPES.REQUEST_COMPLETED,
     relatedRequestId: request._id,
   });

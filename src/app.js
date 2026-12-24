@@ -78,7 +78,7 @@ app.use(
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "GreenLoop Smart Waste Collection & Recycling API",
+    message: "EcoCollect Smart Waste Collection & Recycling API",
     data: { status: "ok", version: "1.0.0" },
   });
 });
